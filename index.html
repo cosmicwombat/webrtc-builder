@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebRTC App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <h1>WebRTC App</h1>
+
+        <!-- Registration -->
+        <div id="registration">
+            <h2>Registration</h2>
+            <input type="text" id="sip-uri" placeholder="SIP URI (e.g., sip:user@domain.com)">
+            <input type="text" id="sip-password" placeholder="Password">
+            <input type="text" id="ws-server" placeholder="WebSocket Server (e.g., wss://server:port)">
+            <button id="register">Register</button>
+            <button id="unregister">Unregister</button>
+            <p id="registration-status"></p>
+        </div>
+
+        <!-- Call Control -->
+        <div id="call-control">
+            <h2>Call Control</h2>
+            <input type="text" id="target-uri" placeholder="Target SIP URI">
+            <button id="call">Call</button>
+            <button id="hangup">Hangup</button>
+            <video id="remote-audio" style="display: none;"></video>
+        </div>
+
+        <!-- BLF -->
+        <div id="blf">
+            <h2>BLF</h2>
+            <div id="blf-buttons"></div>
+            <input type="text" id="blf-uri" placeholder="BLF SIP URI">
+            <button id="add-blf">Add BLF</button>
+        </div>
+
+        <!-- Debug -->
+        <div id="debug">
+            <h2>Debug</h2>
+            <textarea id="log" rows="10" readonly></textarea>
+        </div>
+    </div>
+    <script src="sip.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
